@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نورا جان، امیر رو ببخش ❤️</title>
+    
+    <!-- ============================================================ -->
+    <!-- ======================== CSS ================================ -->
+    <!-- ============================================================ -->
+    <style>
+        /* ===== RESET & PREMIUM BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at center, #0d0d2b, #050510);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Vazir', Tahoma, sans-serif;
+            padding: 20px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ===== کانتینر اصلی ===== */
+        .container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 80px;
+            padding: 45px 35px 35px;
+            max-width: 580px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 50px 80px rgba(0, 0, 0, 0.9), inset 0 0 80px rgba(100, 150, 255, 0.03);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        /* ===== هدر ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7eb8ff, #4a7fff, #7eb8ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header .sub {
+            color: #8899bb;
+            font-size: 1rem;
+            margin-top: -5px;
+            opacity: 0.8;
+            letter-spacing: 3px;
+        }
+
+        .header .sub span {
+            color: #7eb8ff;
+            font-weight: 600;
+        }
+
+        /* ===== باکس سوال ===== */
+        .question-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 60px;
+            padding: 25px 20px;
+            margin: 25px 0 20px;
+            border: 1px solid rgba(100, 150, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .question-text {
+            color: #e8eeff;
+            font-size: 1.7rem;
+            font-weight: 600;
+            line-height: 1.6;
+            text-shadow: 0 0 30px rgba(100, 150, 255, 0.05);
+        }
+
+        .question-text .highlight {
+            color: #7eb8ff;
+            font-weight: 700;
+        }
+
+        /* ===== دکمه‌ها ===== */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            min-height: 120px;
+            margin: 15px 0 10px;
+            padding: 10px 0;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 100px;
+            font-weight: 700;
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            min-width: 130px;
+            font-family: inherit;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(145deg, #4a7fff, #2a5fd9);
+            color: white;
+            transform: scale(1);
+            box-shadow: 0 10px 35px rgba(74, 127, 255, 0.3);
+        }
+
+        .btn-yes:hover {
+            box-shadow: 0 0 60px rgba(74, 127, 255, 0.4);
+            transform: scale(1.03);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no {
+            background: #1a1a3a;
+            color: #99aacc;
+            transform: scale(1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-no:hover {
+            background: #2a2a4a;
+            box-shadow: 0 0 30px rgba(100, 150, 255, 0.05);
+        }
+
+        /* ===== پیام کیوت برای نه ===== */
+        .cute-message {
+            background: rgba(100, 150, 255, 0.04);
+            border-radius: 50px;
+            padding: 20px 25px;
+            margin: 18px 0 15px;
+            border: 1px solid rgba(100, 150, 255, 0.1);
+            color: #c8d6ff;
+            font-size: 1.15rem;
+            line-height: 2;
+            display: none;
+            backdrop-filter: blur(8px);
+            text-align: center;
+            font-weight: 400;
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cute-message.show {
+            display: block;
+        }
+
+        .cute-message .emoji-big {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7) rotate(-5deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* ===== گل سفید + پیام بخشش ===== */
+        .flower-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin: 25px 0 15px;
+            animation: floatGlow 2.5s ease-in-out infinite alternate;
+        }
+
+        .flower-section.show {
+            display: flex;
+        }
+
+        .flower-emoji {
+            font-size: 6rem;
+            filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.2));
+            line-height: 1;
+            animation: flowerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes flowerPulse {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.08) rotate(2deg); }
+        }
+
+        .flower-text {
+            color: #c8f0c8;
+            font-size: 1.35rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px 30px;
+            border-radius: 70px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.03);
+        }
+
+        .flower-text .name-glow {
+            color: #ffd700;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            100% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* ===== دکمه ریست ===== */
+        .reset-btn {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(100, 150, 255, 0.15);
+            color: #8899bb;
+            padding: 14px 35px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            font-family: inherit;
+            width: 100%;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .reset-btn:hover {
+            background: rgba(100, 150, 255, 0.05);
+            border-color: rgba(100, 150, 255, 0.3);
+            color: #aabbdd;
+            box-shadow: 0 0 40px rgba(100, 150, 255, 0.03);
+        }
+
+        /* ===== فوتر ===== */
+        .footer {
+            color: #3a3a5a;
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            letter-spacing: 2px;
+        }
+
+        .footer .heart {
+            color: #4a7fff;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* ===== ذرات پس‌زمینه (CSS pure) ===== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(100, 150, 255, 0.08);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite linear;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-duration: 18s; }
+        .particle:nth-child(2) { left: 25%; animation-duration: 22s; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 45%; animation-duration: 20s; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 65%; animation-duration: 25s; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 80%; animation-duration: 19s; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 90%; animation-duration: 23s; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 50%; animation-duration: 21s; animation-delay: 6s; }
+        .particle:nth-child(8) { left: 15%; animation-duration: 24s; animation-delay: 7s; }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== واکنش‌گرا ===== */
+        @media (max-width: 500px) {
+            .container { padding: 30px 18px 25px; border-radius: 50px; }
+            .header h1 { font-size: 2rem; }
+            .question-text { font-size: 1.3rem; }
+            .btn { min-width: 90px; padding: 14px 25px; font-size: 1.2rem; }
+            .btn-group { gap: 20px; }
+            .flower-emoji { font-size: 4.5rem; }
+            .flower-text { font-size: 1.1rem; padding: 14px 20px; }
+        }
+    </style>
+    <!-- ============================================================ -->
+    <!-- ==================== END OF CSS ============================= -->
+    <!-- ============================================================ -->
+</head>
+<body>
+
+<!-- ===== ذرات پس‌زمینه ===== -->
+<div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ======================== HTML =============================== -->
+<!-- ============================================================ -->
+<div class="container" id="app">
+
+    <!-- ===== هدر ===== -->
+    <div class="header">
+        <h1 id="headerTitle">🌷 نورا جان</h1>
+        <div class="sub">💙 <span>امیر</span> یه التماس کوچولو داره 💙</div>
+    </div>
+
+    <!-- ===== سوال ===== -->
+    <div class="question-box">
+        <div class="question-text" id="questionText">
+            اول میشه <span class="highlight">منو</span> ببخشی؟
+        </div>
+    </div>
+
+    <!-- ===== دکمه‌ها ===== -->
+    <div class="btn-group" id="btnGroup">
+        <button class="btn btn-yes" id="yesBtn">اره 😊</button>
+        <button class="btn btn-no" id="noBtn">نه 😔</button>
+    </div>
+
+    <!-- ===== پیام کیوت (برای نه) ===== -->
+    <div class="cute-message" id="cuteMsg">
+        <span class="emoji-big">🥺</span>
+        توروخدا <strong>نورا</strong> جان، <strong>امیر</strong> رو ببخشش...<br>
+        💔 دلش شکسته، چشاش خیس‌ه...<br>
+        🌸 فقط یه بخشش کوچولو، به خاطر اون همه خاطره قشنگ...
+    </div>
+
+    <!-- ===== گل سفید + پیام بخشش ===== -->
+    <div class="flower-section" id="flowerSection">
+        <div class="flower-emoji">🤍🌸🤍</div>
+        <div class="flower-text">
+            🌟 مرسی <span class="name-glow">نورا</span> که <span class="name-glow">امیر</span> رو بخشیدی 🌟
+            <br><span style="font-size: 1.8rem; display: block; margin-top: 5px;">✨🤍✨</span>
+        </div>
+    </div>
+
+    <!-- ===== دکمه ریست ===== -->
+    <button class="reset-btn" id="resetBtn">🔄 دوباره از اول</button>
+
+    <!-- ===== فوتر ===== -->
+    <div class="footer">
+        <span class="heart">💙</span> نورا &amp; امیر <span class="heart">💙</span>
+    </div>
+</div>
+<!-- ============================================================ -->
+<!-- ===================== END OF HTML =========================== -->
+<!-- ============================================================ -->
+
+
+<!-- ============================================================ -->
+<!-- ====================== JAVASCRIPT =========================== -->
+<!-- ============================================================ -->
+<script>
+    (function() {
+        'use strict';
+
+        // ===== عناصر =====
+        const questionText = document.getElementById('questionText');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const cuteMsg = document.getElementById('cuteMsg');
+        const flowerSection = document.getElementById('flowerSection');
+        const resetBtn = document.getElementById('resetBtn');
+        const headerTitle = document.getElementById('headerTitle');
+
+        // ===== حالت =====
+        let state = 'playing'; // playing | forgiven
+
+        // ===== متن‌های کیوت برای چرخه =====
+        const cuteMessages = [
+            '🥺 توروخدا نورا جان، امیر رو ببخشش...<br>💔 دلش شکسته، چشاش خیس‌ه...<br>🌸 فقط یه بخشش کوچولو، به خاطر اون همه خاطره قشنگ...',
+            '😭 نورا جون، امیر بدون تو هیچ‌کسو نداره...<br>🌷 خواهش میکنم، چشماتو ببند و بگو آره...',
+            '💗 توروخدا نورا، امیر رو ببخش...<br>🌟 اون قول میده دیگه تکرار نشه...',
+            '🥺 نورا جان، امیر داره از ته دل میگه...<br>💫 یه بخشش از تو، دنیاشو عوض میکنه...',
+            '😢 نورا، امیر بدون تو مثل یه گل بی‌آبه...<br>🌺 بذار دوباره شکوفا بشه...',
+            '🌸 نورا، امیر عاشقته...<br>💖 ببخشش تا دوباره بخنده...'
+        ];
+
+        let messageIndex = 0;
+
+        // ===== ریست بازی =====
+        function resetGame() {
+            // برگردون سایز دکمه‌ها
+            yesBtn.style.transform = 'scale(1)';
+            yesBtn.style.fontSize = '1.5rem';
+            yesBtn.style.padding = '18px 45px';
+            noBtn.style.transform = 'scale(1)';
+            noBtn.style.fontSize = '1.5rem';
+            noBtn.style.padding = '18px 45px';
+            noBtn.style.display = 'inline-block';
+            yesBtn.style.display = 'inline-block';
+            noBtn.style.opacity = '1';
+
+            // متن سوال
+            questionText.innerHTML = 'اول میشه <span class="highlight">منو</span> ببخشی؟';
+
+            // مخفی کردن پیام‌ها و گل
+            cuteMsg.classList.remove('show');
+            flowerSection.classList.remove('show');
+
+            state = 'playing';
+            messageIndex = 0;
+        }
+
+        // ===== بخشش (اره زدن) =====
+        function handleForgive() {
+            if (state === 'forgiven') return;
+
+            // محو کردن دکمه نه
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'inline-block';
+            yesBtn.style.transform = 'scale(1)';
+
+            // تغییر سوال به پیام تبریک
+            questionText.innerHTML = '🥰 <span class="highlight">آرههههه</span> 😍';
+
+            // نمایش گل و پیام بخشش
+            flowerSection.classList.add('show');
+            cuteMsg.classList.remove('show');
+
+            state = 'forgiven';
+        }
+
+        // ===== نه خوردن =====
+        function handleNo() {
+            if (state === 'forgiven') return;
+
+            // ۱. نمایش پیام کیوت (چرخشی)
+            cuteMsg.innerHTML = cuteMessages[messageIndex % cuteMessages.length];
+            cuteMsg.classList.add('show');
+            messageIndex++;
+
+            // ۲. بزرگتر کردن دکمه "اره"
+            let currentYesScale = parseFloat(yesBtn.style.transform.replace('scale(', '').replace(')', '')) || 1;
+            let newYesScale = currentYesScale * 1.22;
+            yesBtn.style.transform = `scale(${newYesScale})`;
+            yesBtn.style.fontSize = `${1.5 * newYesScale}rem`;
+            yesBtn.style.padding = `${18 * newYesScale}px ${45 * newYesScale}px`;
+
+            // ۳. کوچیک‌تر کردن دکمه "نه"
+            let currentNoScale = parseFloat(noBtn.style.transform.replace('scale(', '').replace(')', '')) || 1;
+            let newNoScale = currentNoScale * 0.72;
+            noBtn.style.transform = `scale(${newNoScale})`;
+            noBtn.style.fontSize = `${1.5 * newNoScale}rem`;
+            noBtn.style.padding = `${18 * newNoScale}px ${45 * newNoScale}px`;
+
+            // ۴. اگه نه خیلی کوچک شد → بخشش خودکار
+            if (newNoScale < 0.06) {
+                handleForgive();
+                return;
+            }
+
+            // ۵. تغییر متن سوال (با اسم‌ها)
+            const questions = [
+                'میشه <span class="highlight">منو</span> ببخشی؟ 😢',
+                'نورا جون، <span class="highlight">خواهش</span> میکنم... 💔',
+                'آخرین شانسمه، <span class="highlight">ببخش</span> منو 😭',
+                'چشماتو ببند و بگو <span class="highlight">آره</span> 🌸',
+                'یه بار دیگه، <span class="highlight">توروخدا</span>... 🙏',
+                'نورا، <span class="highlight">امیر</span> رو ببخش... 💗'
+            ];
+            const randomQ = questions[Math.floor(Math.random() * questions.length)];
+            questionText.innerHTML = randomQ;
+
+            state = 'playing';
+        }
+
+        // ===== رویدادها =====
+        yesBtn.addEventListener('click', function() {
+            if (state === 'forgiven') return;
+            handleForgive();
+        });
+
+        noBtn.addEventListener('click', function() {
+            handleNo();
+        });
+
+        resetBtn.addEventListener('click', function() {
+            resetGame();
+        });
+
+        // ===== دابل کلیک روی عنوان =====
+        headerTitle.addEventListener('dblclick', function() {
+            resetGame();
+        });
+
+        // ===== شروع =====
+        resetGame();
+
+    })();
+</script>
+<!-- ============================================================ -->
+<!-- ================== END OF JAVASCRIPT ======================== -->
+<!-- ============================================================ -->
+
+</body>
+</html>
